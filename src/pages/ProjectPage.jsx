@@ -1,10 +1,11 @@
 import { useState } from "react"
 import { useParams, useNavigate, Link } from "react-router-dom"
+import { FiArrowLeft, FiEdit2, FiTrash2 } from "react-icons/fi"
 import { CATEGORY_LABELS, CATEGORY_COLORS } from "../components/Board/CategoryRow"
 import CopyButton from "../components/UI/CopyButton"
 import "../styles/ProjectPage.css"
 
-export default function ProjectPage({ projects, onDeleteProject }) {
+export default function ProjectPage({ projects, onDeleteProject, onUpdateProject }) {
   const { id } = useParams()
   const navigate = useNavigate()
   const [showEnv, setShowEnv] = useState(false)
@@ -27,20 +28,29 @@ export default function ProjectPage({ projects, onDeleteProject }) {
     navigate("/")
   }
 
+  const completedTasks = project.completed_tasks ?? []
+
+  const toggleTask = async (taskIndex) => {
+    const newCompleted = completedTasks.includes(taskIndex)
+      ? completedTasks.filter((i) => i !== taskIndex)
+      : [...completedTasks, taskIndex]
+    await onUpdateProject(project.id, { completed_tasks: newCompleted })
+  }
+
   const categoryColor = CATEGORY_COLORS[project.category]
 
   return (
     <div className="project-page">
       <div className="project-page-header">
-        <Link to="/" className="project-back">
-          &larr; Volver
+        <Link to="/" className="icon-btn icon-btn-back">
+          <FiArrowLeft size={18} />
         </Link>
         <div className="project-actions">
-          <Link to={`/edit/${project.id}`} className="btn btn-ghost btn-sm">
-            Editar
+          <Link to={`/edit/${project.id}`} className="icon-btn icon-btn-edit">
+            <FiEdit2 size={16} />
           </Link>
-          <button className="btn btn-danger btn-sm" onClick={handleDelete}>
-            Eliminar
+          <button className="icon-btn icon-btn-delete" onClick={handleDelete}>
+            <FiTrash2 size={16} />
           </button>
         </div>
       </div>
@@ -114,12 +124,19 @@ export default function ProjectPage({ projects, onDeleteProject }) {
         <div className="project-section">
           <h2 className="project-section-title">Tareas Pendientes</h2>
           <ul className="project-tasks">
-            {project.pending_tasks.map((task, i) => (
-              <li key={i} className="project-task">
-                <span className="project-task-check" />
-                {task}
-              </li>
-            ))}
+            {project.pending_tasks.map((task, i) => {
+              const isCompleted = completedTasks.includes(i)
+              return (
+                <li
+                  key={i}
+                  className={`project-task ${isCompleted ? "project-task-done" : ""}`}
+                  onClick={() => toggleTask(i)}
+                >
+                  <span className={`project-task-check ${isCompleted ? "checked" : ""}`} />
+                  {task}
+                </li>
+              )
+            })}
           </ul>
         </div>
       )}

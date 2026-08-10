@@ -7,6 +7,41 @@
   overflow-y: auto;
 }
 
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 8px;
+}
+
+.btn-new-project {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #a78bfa, #6366f1, #818cf8);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.4);
+  line-height: 1;
+}
+
+.btn-new-project:hover {
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5);
+  background: linear-gradient(135deg, #c4b5fd, #818cf8, #a78bfa);
+}
+
+.btn-new-project:active {
+  transform: translateY(0) scale(0.98);
+}
+
 .board-empty {
   display: flex;
   align-items: center;

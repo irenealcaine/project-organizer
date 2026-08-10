@@ -21,34 +21,42 @@ const CATEGORY_COLORS = {
   abandoned: "var(--category-abandoned)",
 }
 
-export default function CategoryRow({ category, projects, onAddProject, onProjectClick }) {
+const CATEGORY_COLORS_RAW = {
+  portfolio: "#818cf8",
+  published: "#34d399",
+  ai: "#e879f9",
+  in_progress: "#fbbf24",
+  ideas: "#60a5fa",
+  abandoned: "#94a3b8",
+}
+
+export default function CategoryRow({ category, projects, onProjectClick }) {
   const { setNodeRef, isOver } = useDroppable({
     id: `category-${category}`,
     data: { type: "category", category },
   })
 
   const projectIds = projects.map((p) => p.id)
+  const color = CATEGORY_COLORS_RAW[category]
 
   return (
     <div className={`category-row ${isOver ? "category-row-drop-active" : ""}`}>
       <div className="category-row-header">
-        <div className="category-row-title">
-          <span
-            className="category-dot"
-            style={{ background: CATEGORY_COLORS[category] }}
-          />
+        <div className="category-row-title" style={{ color: CATEGORY_COLORS[category] }}>
           {CATEGORY_LABELS[category]}
           <span className="category-count">{projects.length}</span>
         </div>
-        <button className="btn btn-ghost btn-sm" onClick={() => onAddProject(category)}>
-          + Nuevo
-        </button>
       </div>
       <div className="category-row-body" ref={setNodeRef}>
         <SortableContext items={projectIds} strategy={horizontalListSortingStrategy}>
           <div className="category-row-cards">
             {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} onClick={onProjectClick} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onClick={onProjectClick}
+                categoryColor={color}
+              />
             ))}
           </div>
         </SortableContext>

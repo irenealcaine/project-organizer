@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useParams, useNavigate, Link } from "react-router-dom"
+import { FiArrowLeft, FiTrash2 } from "react-icons/fi"
 import ImageUpload from "../components/UI/ImageUpload"
 import { CATEGORY_LABELS } from "../components/Board/CategoryRow"
 import "../styles/EditProjectPage.css"
@@ -163,8 +164,8 @@ export default function EditProjectPage({
   return (
     <div className="edit-page">
       <div className="edit-page-header">
-        <Link to={existing ? `/project/${existing.id}` : "/"} className="project-back">
-          &larr; Volver
+        <Link to={existing ? `/project/${existing.id}` : "/"} className="icon-btn icon-btn-back">
+          <FiArrowLeft size={18} />
         </Link>
         <h1 className="edit-title">{isNew ? "Nuevo Proyecto" : "Editar Proyecto"}</h1>
       </div>
@@ -289,10 +290,10 @@ export default function EditProjectPage({
           {existing && (
             <button
               type="button"
-              className="btn btn-danger btn-sm edit-delete"
+              className="icon-btn icon-btn-delete edit-delete"
               onClick={handleDelete}
             >
-              Eliminar
+              <FiTrash2 size={16} />
             </button>
           )}
           <Link

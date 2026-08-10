@@ -52,14 +52,17 @@ export default function App() {
               <HomePage
                 projects={projects}
                 onMoveProject={moveProject}
-                onCreateProject={() => {}}
               />
             }
           />
           <Route
             path="/project/:id"
             element={
-              <ProjectPage projects={projects} onDeleteProject={deleteProject} />
+              <ProjectPage
+                projects={projects}
+                onDeleteProject={deleteProject}
+                onUpdateProject={updateProject}
+              />
             }
           />
           <Route

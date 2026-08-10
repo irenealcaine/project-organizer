@@ -2,7 +2,7 @@ import { useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import "../../styles/ProjectCard.css"
 
-export default function ProjectCard({ project, overlay = false, onClick }) {
+export default function ProjectCard({ project, overlay = false, onClick, categoryColor = "#818cf8" }) {
   const {
     attributes,
     listeners,
@@ -17,8 +17,12 @@ export default function ProjectCard({ project, overlay = false, onClick }) {
 
   const style = {
     transform: CSS.Transform.toString(transform),
-    transition,
+    borderColor: `${categoryColor}`,
   }
+
+  const overlayStyle = overlay
+    ? { boxShadow: `0 12px 32px ${categoryColor}40`, borderColor: `${categoryColor}60` }
+    : {}
 
   const className = `project-card ${isDragging ? "project-card-dragging" : ""} ${
     overlay ? "project-card-drag-overlay" : ""
@@ -27,7 +31,7 @@ export default function ProjectCard({ project, overlay = false, onClick }) {
   return (
     <div
       ref={setNodeRef}
-      style={style}
+      style={{ ...style, ...overlayStyle }}
       className={className}
       {...attributes}
       {...listeners}

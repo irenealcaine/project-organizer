@@ -16,7 +16,7 @@ import "../../styles/Board.css"
 
 const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas", "abandoned"]
 
-export default function Board({ projects, onMoveProject, onAddProject, onReorderProject }) {
+export default function Board({ projects, onMoveProject, onReorderProject }) {
   const [activeId, setActiveId] = useState(null)
   const navigate = useNavigate()
 
@@ -90,6 +90,10 @@ export default function Board({ projects, onMoveProject, onAddProject, onReorder
     navigate(`/project/${project.id}`)
   }
 
+  const handleNewProject = () => {
+    navigate("/new")
+  }
+
   return (
     <DndContext
       sensors={sensors}
@@ -99,12 +103,16 @@ export default function Board({ projects, onMoveProject, onAddProject, onReorder
       onDragEnd={handleDragEnd}
     >
       <div className="board">
+        <div className="board-header">
+          <button className="btn-new-project" onClick={handleNewProject}>
+            +
+          </button>
+        </div>
         {CATEGORIES.map((cat) => (
           <CategoryRow
             key={cat}
             category={cat}
             projects={projectsByCategory[cat]}
-            onAddProject={onAddProject}
             onProjectClick={handleProjectClick}
           />
         ))}

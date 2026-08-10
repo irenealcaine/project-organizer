@@ -17,6 +17,7 @@ CREATE TABLE projects (
   repo_url TEXT NOT NULL,
   description TEXT NOT NULL,
   pending_tasks TEXT[] DEFAULT '{}',
+  completed_tasks INTEGER[] DEFAULT '{}',
   category project_category DEFAULT 'ideas',
   env_example TEXT,
   web_screenshot TEXT,
