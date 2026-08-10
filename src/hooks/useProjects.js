@@ -22,9 +22,10 @@ export function useProjects(user) {
   }, [fetchProjects])
 
   const createProject = async (project) => {
+    const now = new Date().toISOString()
     const { data, error } = await supabase
       .from("projects")
-      .insert({ ...project, user_id: user.id })
+      .insert({ ...project, user_id: user.id, updated_at: now })
       .select()
       .single()
     if (!error) setProjects((prev) => [data, ...prev])
@@ -32,9 +33,10 @@ export function useProjects(user) {
   }
 
   const updateProject = async (id, updates) => {
+    const now = new Date().toISOString()
     const { data, error } = await supabase
       .from("projects")
-      .update(updates)
+      .update({ ...updates, updated_at: now })
       .eq("id", id)
       .select()
       .single()

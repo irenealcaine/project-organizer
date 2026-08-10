@@ -12,6 +12,7 @@ import {
 import { arrayMove } from "@dnd-kit/sortable"
 import CategoryRow from "./CategoryRow"
 import ProjectCard from "./ProjectCard"
+import Statistics from "./Statistics"
 import "../../styles/Board.css"
 
 const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas", "abandoned"]
@@ -116,6 +117,7 @@ export default function Board({ projects, onMoveProject, onReorderProject }) {
             onProjectClick={handleProjectClick}
           />
         ))}
+        <Statistics projects={projects} />
       </div>
 
       <DragOverlay dropAnimation={{ duration: 200 }}>
