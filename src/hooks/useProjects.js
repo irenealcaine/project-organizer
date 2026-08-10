@@ -1,0 +1,79 @@
+import { useState, useEffect, useCallback } from "react"
+import { supabase } from "../services/supabase"
+
+export function useProjects(user) {
+  const [projects, setProjects] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  const fetchProjects = useCallback(async () => {
+    if (!user) return
+    setLoading(true)
+    const { data } = await supabase
+      .from("projects")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+    setProjects(data ?? [])
+    setLoading(false)
+  }, [user])
+
+  useEffect(() => {
+    fetchProjects()
+  }, [fetchProjects])
+
+  const createProject = async (project) => {
+    const { data, error } = await supabase
+      .from("projects")
+      .insert({ ...project, user_id: user.id })
+      .select()
+      .single()
+    if (!error) setProjects((prev) => [data, ...prev])
+    return { data, error }
+  }
+
+  const updateProject = async (id, updates) => {
+    const { data, error } = await supabase
+      .from("projects")
+      .update(updates)
+      .eq("id", id)
+      .select()
+      .single()
+    if (!error) setProjects((prev) => prev.map((p) => (p.id === id ? data : p)))
+    return { data, error }
+  }
+
+  const deleteProject = async (id) => {
+    const { error } = await supabase.from("projects").delete().eq("id", id)
+    if (!error) setProjects((prev) => prev.filter((p) => p.id !== id))
+    return { error }
+  }
+
+  const moveProject = async (projectId, newCategory) => {
+    return updateProject(projectId, { category: newCategory })
+  }
+
+  const uploadScreenshot = async (file, projectId, type) => {
+    const ext = file.name.split(".").pop()
+    const path = `${user.id}/${projectId}_${type}.${ext}`
+
+    const { error: uploadError } = await supabase.storage
+      .from("screenshots")
+      .upload(path, file, { upsert: true })
+
+    if (uploadError) return { error: uploadError }
+
+    const { data: urlData } = supabase.storage.from("screenshots").getPublicUrl(path)
+    return { url: urlData.publicUrl }
+  }
+
+  return {
+    projects,
+    loading,
+    createProject,
+    updateProject,
+    deleteProject,
+    moveProject,
+    uploadScreenshot,
+    refetch: fetchProjects,
+  }
+}

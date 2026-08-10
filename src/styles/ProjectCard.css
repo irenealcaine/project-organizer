@@ -1,0 +1,114 @@
+.project-card {
+  flex-shrink: 0;
+  width: 260px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  cursor: grab;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), background var(--transition-normal);
+  user-select: none;
+  overflow: hidden;
+}
+
+.project-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.project-card:active {
+  cursor: grabbing;
+}
+
+.project-card-dragging {
+  opacity: 0.3;
+}
+
+.project-card-drag-overlay {
+  box-shadow: var(--shadow-drag), 0 0 40px rgba(167, 139, 250, 0.2);
+  transform: rotate(2deg) scale(1.03);
+  cursor: grabbing;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.project-card-screenshot {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card-body {
+  padding: 12px 14px 10px;
+}
+
+.project-card-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.project-card-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+}
+
+.project-card-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.project-card-tech {
+  font-size: 0.6875rem;
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.project-card-footer {
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.project-card-tasks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.project-card-link {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.project-card-link:hover {
+  color: var(--accent-hover);
+}
+
+@media (max-width: 640px) {
+  .project-card {
+    width: 230px;
+  }
+  .project-card-screenshot {
+    height: 100px;
+  }
+}
