@@ -5,7 +5,7 @@ import ImageUpload from "../components/UI/ImageUpload"
 import { CATEGORY_LABELS } from "../components/Board/CategoryRow"
 import "../styles/EditProjectPage.css"
 
-const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas", "abandoned"]
+const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas"]
 
 const DEFAULT_TASKS = [
   "Configurar title y meta tags",

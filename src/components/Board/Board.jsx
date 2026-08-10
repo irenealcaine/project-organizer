@@ -15,7 +15,7 @@ import ProjectCard from "./ProjectCard"
 import Statistics from "./Statistics"
 import "../../styles/Board.css"
 
-const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas", "abandoned"]
+const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas"]
 
 export default function Board({ projects, onMoveProject, onReorderProject }) {
   const [activeId, setActiveId] = useState(null)

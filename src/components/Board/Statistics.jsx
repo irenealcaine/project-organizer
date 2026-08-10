@@ -7,10 +7,9 @@ const CATEGORY_COLORS = {
   ai: "#e879f9",
   in_progress: "#fbbf24",
   ideas: "#60a5fa",
-  abandoned: "#94a3b8",
 }
 
-const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas", "abandoned"]
+const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas"]
 
 function getIncompleteTasks(project) {
   const pending = project.pending_tasks?.length ?? 0
@@ -87,17 +86,27 @@ export default function Statistics({ projects }) {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5)
 
-  // -- Tasa de abandono por categoría --
-  const abandonRates = CATEGORIES.filter((cat) => cat !== "abandoned").map((cat) => {
-    const catProjects = projects.filter((p) => p.category === cat).length
-    const abandoned = projects.filter((p) => p.category === "abandoned").length
-    return {
-      category: cat,
-      label: CATEGORY_LABELS[cat],
-      color: CATEGORY_COLORS[cat],
-      rate: catProjects > 0 ? ((abandoned / (catProjects + abandoned)) * 100).toFixed(0) : 0,
-    }
-  })
+  // -- Lenguaje principal (tech más usada) --
+  const mainTech = topTechs.length > 0 ? topTechs[0][0] : null
+
+  // -- Proporción publicados vs portfolio --
+  const publishedCount = projects.filter((p) => p.category === "published").length
+  const portfolioCount = projects.filter((p) => p.category === "portfolio").length
+  const publishedVsPortfolio = portfolioCount > 0
+    ? ((publishedCount / (publishedCount + portfolioCount)) * 100).toFixed(0)
+    : 0
+
+  // -- Tareas pendientes en portfolio --
+  const portfolioProjects = projects.filter((p) => p.category === "portfolio")
+  const pendingInPortfolio = portfolioProjects.reduce((sum, p) => sum + getIncompleteTasks(p), 0)
+
+  // -- Proyectos nuevos este mes en portfolio --
+  const now = new Date()
+  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime()
+  const newThisMonth = portfolioProjects.filter((p) => {
+    const created = p.created_at ? new Date(p.created_at).getTime() : 0
+    return created >= startOfMonth
+  }).length
 
   // -- Proyectos estancados (sin update en 60 días en in_progress/ideas) --
   const sixtyDaysAgo = Date.now() - 60 * 24 * 60 * 60 * 1000
@@ -211,25 +220,34 @@ export default function Statistics({ projects }) {
             </div>
           </div>
 
-          <div className="stat-card stat-wide">
-            <span className="stat-label">Tasa de abandono por categoría</span>
-            <div className="stat-bars">
-              {abandonRates.map((cat) => (
-                <div key={cat.category} className="stat-bar-row">
-                  <span className="stat-bar-label">{cat.label}</span>
-                  <div className="stat-bar-track">
-                    <div
-                      className="stat-bar-fill"
-                      style={{
-                        width: `${cat.rate}%`,
-                        background: cat.color,
-                      }}
-                    />
-                  </div>
-                  <span className="stat-bar-count">{cat.rate}%</span>
-                </div>
-              ))}
-            </div>
+          <div className="stat-card">
+            <span className="stat-label">Lenguaje principal</span>
+            {mainTech ? (
+              <>
+                <span className="stat-value stat-value-name">{mainTech}</span>
+                <span className="stat-sub">tecnología más usada</span>
+              </>
+            ) : (
+              <span className="stat-sub">—</span>
+            )}
+          </div>
+
+          <div className="stat-card">
+            <span className="stat-label">Publicados vs Portfolio</span>
+            <span className="stat-value">{publishedVsPortfolio}%</span>
+            <span className="stat-sub">{publishedCount} publicados / {portfolioCount} en portfolio</span>
+          </div>
+
+          <div className="stat-card">
+            <span className="stat-label">Tareas pendientes en portfolio</span>
+            <span className="stat-value">{pendingInPortfolio}</span>
+            <span className="stat-sub">en {portfolioCount} proyectos</span>
+          </div>
+
+          <div className="stat-card">
+            <span className="stat-label">Nuevos este mes</span>
+            <span className="stat-value">{newThisMonth}</span>
+            <span className="stat-sub">añadidos al portfolio</span>
           </div>
         </div>
       </div>

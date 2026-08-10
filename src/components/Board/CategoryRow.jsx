@@ -9,7 +9,6 @@ const CATEGORY_LABELS = {
   ai: "IA",
   in_progress: "En Proceso",
   ideas: "Ideas",
-  abandoned: "Abandonos",
 }
 
 const CATEGORY_COLORS = {
@@ -18,7 +17,6 @@ const CATEGORY_COLORS = {
   ai: "var(--category-ai)",
   in_progress: "var(--category-in_progress)",
   ideas: "var(--category-ideas)",
-  abandoned: "var(--category-abandoned)",
 }
 
 const CATEGORY_COLORS_RAW = {
@@ -27,7 +25,6 @@ const CATEGORY_COLORS_RAW = {
   ai: "#e879f9",
   in_progress: "#fbbf24",
   ideas: "#60a5fa",
-  abandoned: "#94a3b8",
 }
 
 export default function CategoryRow({ category, projects, onProjectClick }) {
