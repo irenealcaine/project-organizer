@@ -11,23 +11,18 @@ const DEFAULT_TASKS = [
   "Agregar description",
   "Configurar favicon",
   "Crear manifest.json",
-  "Configurar Open Graph",
-  "Agregar favicon en manifest",
   "Responsive design",
-  "SEO basico",
+  "SEO básico",
+  "Accesibilidad básica",
+  "README.md actualizado"
 ]
 
 const TECH_SUGGESTIONS = [
-  "React", "Next.js", "Vue", "Nuxt", "Angular", "Svelte",
-  "Vite", "Webpack", "TypeScript", "JavaScript",
-  "Tailwind CSS", "CSS", "Sass", "Styled Components",
-  "Node.js", "Express", "Python", "Django", "Flask",
-  "Supabase", "Firebase", "PostgreSQL", "MongoDB", "MySQL",
-  "Docker", "AWS", "Vercel", "Netlify",
-  "React Native", "Expo", "Electron",
-  "GraphQL", "REST API", "Prisma",
-  "Zustand", "Redux", "React Query",
-  "Stripe", "Auth0", "NextAuth",
+  "React", "Next.js", "Vue",
+  "Tailwind CSS", "CSS", "Sass", 
+  "Node.js", "Express",
+  "Supabase", "Firebase",
+  "React Native", "Expo"
 ]
 
 function ArrayInput({ label, value = [], onChange, placeholder, suggestions = [] }) {
