@@ -14,6 +14,7 @@ CREATE TYPE project_category AS ENUM (
 CREATE TABLE projects (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
+  slug TEXT NOT NULL,
   repo_url TEXT NOT NULL,
   description TEXT NOT NULL,
   pending_tasks TEXT[] DEFAULT '{}',
@@ -26,7 +27,8 @@ CREATE TABLE projects (
   technologies TEXT[] DEFAULT '{}',
   user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
   created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  CONSTRAINT projects_slug_unique UNIQUE (slug)
 );
 
 -- Enable Row Level Security
@@ -70,3 +72,4 @@ CREATE POLICY "Users can delete their own screenshots"
 -- Index for faster queries
 CREATE INDEX idx_projects_user_id ON projects(user_id);
 CREATE INDEX idx_projects_category ON projects(category);
+CREATE INDEX idx_projects_slug ON projects(slug);

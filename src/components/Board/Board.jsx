@@ -90,7 +90,7 @@ export default function Board({ projects, onMoveProject, onReorderProject }) {
   }
 
   const handleProjectClick = (project) => {
-    navigate(`/project/${project.id}`)
+    navigate(`/project/${project.slug}`)
   }
 
   const handleNewProject = () => {

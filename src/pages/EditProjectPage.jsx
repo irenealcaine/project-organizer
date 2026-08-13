@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useParams, useNavigate, Link } from "react-router-dom"
 import { FiArrowLeft, FiTrash2 } from "react-icons/fi"
 import ImageUpload from "../components/UI/ImageUpload"
+import { generateSlug } from "../utils/slug"
 import { CATEGORY_LABELS } from "../components/Board/CategoryRow"
 import "../styles/EditProjectPage.css"
 
@@ -105,13 +106,14 @@ export default function EditProjectPage({
   onUploadScreenshot,
   isNew,
 }) {
-  const { id } = useParams()
+  const { slug } = useParams()
   const navigate = useNavigate()
 
-  const existing = isNew ? null : projects.find((p) => p.id === id)
+  const existing = isNew ? null : projects.find((p) => p.slug === slug)
 
   const [form, setForm] = useState({
     name: existing?.name ?? "",
+    slug: existing?.slug ?? "",
     repo_url: existing?.repo_url ?? "",
     description: existing?.description ?? "",
     pending_tasks: existing?.pending_tasks ?? (isNew ? [...DEFAULT_TASKS] : []),
@@ -164,7 +166,7 @@ export default function EditProjectPage({
   return (
     <div className="edit-page">
       <div className="edit-page-header">
-        <Link to={existing ? `/project/${existing.id}` : "/"} className="icon-btn icon-btn-back">
+        <Link to={existing ? `/project/${existing.slug}` : "/"} className="icon-btn icon-btn-back">
           <FiArrowLeft size={18} />
         </Link>
         <h1 className="edit-title">{isNew ? "Nuevo Proyecto" : "Editar Proyecto"}</h1>
@@ -175,7 +177,13 @@ export default function EditProjectPage({
           <label className="edit-label">Nombre *</label>
           <input
             value={form.name}
-            onChange={(e) => update("name", e.target.value)}
+            onChange={(e) => {
+              const name = e.target.value
+              update("name", name)
+              if (isNew || !existing) {
+                update("slug", generateSlug(name))
+              }
+            }}
             required
             placeholder="Mi proyecto"
           />
@@ -297,7 +305,7 @@ export default function EditProjectPage({
             </button>
           )}
           <Link
-            to={existing ? `/project/${existing.id}` : "/"}
+            to={existing ? `/project/${existing.slug}` : "/"}
             className="btn btn-ghost"
           >
             Cancelar

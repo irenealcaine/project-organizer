@@ -6,10 +6,10 @@ import CopyButton from "../components/UI/CopyButton"
 import "../styles/ProjectPage.css"
 
 export default function ProjectPage({ projects, onDeleteProject, onUpdateProject }) {
-  const { id } = useParams()
+  const { slug } = useParams()
   const navigate = useNavigate()
   const [showEnv, setShowEnv] = useState(false)
-  const project = projects.find((p) => p.id === id)
+  const project = projects.find((p) => p.slug === slug)
 
   if (!project) {
     return (
@@ -46,7 +46,7 @@ export default function ProjectPage({ projects, onDeleteProject, onUpdateProject
           <FiArrowLeft size={18} />
         </Link>
         <div className="project-actions">
-          <Link to={`/edit/${project.id}`} className="icon-btn icon-btn-edit">
+          <Link to={`/edit/${project.slug}`} className="icon-btn icon-btn-edit">
             <FiEdit2 size={16} />
           </Link>
           <button className="icon-btn icon-btn-delete" onClick={handleDelete}>

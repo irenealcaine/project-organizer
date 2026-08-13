@@ -56,7 +56,7 @@ export default function App() {
             }
           />
           <Route
-            path="/project/:id"
+            path="/project/:slug"
             element={
               <ProjectPage
                 projects={projects}
@@ -66,7 +66,7 @@ export default function App() {
             }
           />
           <Route
-            path="/edit/:id"
+            path="/edit/:slug"
             element={
               <EditProjectPage
                 projects={projects}
