@@ -29,7 +29,9 @@ export default function Board({ projects, onMoveProject, onReorderProject }) {
   const activeProject = projects.find((p) => p.id === activeId)
 
   const projectsByCategory = CATEGORIES.reduce((acc, cat) => {
-    acc[cat] = projects.filter((p) => p.category === cat)
+    acc[cat] = projects
+      .filter((p) => p.category === cat)
+      .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
     return acc
   }, {})
 
