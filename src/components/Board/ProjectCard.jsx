@@ -37,6 +37,37 @@ export default function ProjectCard({ project, overlay = false, onClick, categor
       {...listeners}
       onClick={() => !isDragging && onClick?.(project)}
     >
+      <div className="project-card-mobile">
+        <h3 className="project-card-name">{project.name}</h3>
+        <div className="project-card-mobile-meta">
+          {project.technologies?.length > 0 && (
+            <div className="project-card-techs">
+              {project.technologies.slice(0, 2).map((tech) => (
+                <span key={tech} className="project-card-tech">
+                  {tech}
+                </span>
+              ))}
+              {project.technologies.length > 2 && (
+                <span className="project-card-tech">+{project.technologies.length - 2}</span>
+              )}
+            </div>
+          )}
+          <span className="project-card-tasks">
+            {(project.pending_tasks?.length ?? 0) - (project.completed_tasks?.length ?? 0)} tareas
+          </span>
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-card-link"
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              Ver sitio
+            </a>
+          )}
+        </div>
+      </div>
       <img
         src={project.web_screenshot || "/placeholder.svg"}
         alt={project.name}

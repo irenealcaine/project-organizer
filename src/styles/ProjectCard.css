@@ -1,6 +1,6 @@
 .project-card {
-  flex-shrink: 0;
-  width: 260px;
+  flex: 1 1 260px;
+  max-width: 260px;
   background: rgba(255, 255, 255, 0.05);
   border: 2px solid;
   border-radius: var(--radius-md);
@@ -102,11 +102,41 @@
   color: var(--accent-hover);
 }
 
+.project-card-mobile {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .project-card {
-    width: 230px;
+    flex: 1 1 100%;
+    max-width: 100%;
+    width: 100%;
   }
-  .project-card-screenshot {
-    height: 100px;
+
+  .project-card-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .project-card-mobile .project-card-name {
+    font-size: 0.8125rem;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .project-card-mobile-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .project-card-screenshot,
+  .project-card-body,
+  .project-card-footer {
+    display: none;
   }
 }

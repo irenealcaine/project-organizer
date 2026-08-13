@@ -59,11 +59,10 @@
 
 .category-row-cards {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  overflow-x: auto;
+  overflow-x: visible;
   padding-bottom: 4px;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
 }
 
 .category-row-cards:empty::after {
