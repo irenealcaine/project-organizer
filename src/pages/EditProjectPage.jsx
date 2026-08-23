@@ -9,12 +9,10 @@ import "../styles/EditProjectPage.css"
 const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas"]
 
 const DEFAULT_TASKS = [
-  "Configurar title y meta tags",
-  "Agregar description",
-  "Configurar favicon",
+  "Favicon, title, description y meta tags",
   "Crear manifest.json",
   "Responsive design",
-  "SEO básico",
+  "SEO básico / consola Google",
   "Accesibilidad básica",
   "README.md actualizado"
 ]

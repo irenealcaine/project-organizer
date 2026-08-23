@@ -53,7 +53,9 @@ export default function ProjectCard({ project, overlay = false, onClick, categor
             </div>
           )}
           <span className="project-card-tasks">
-            {(project.pending_tasks?.length ?? 0) - (project.completed_tasks?.length ?? 0)} tareas
+            {(project.pending_tasks?.length ?? 0) -
+              (project.completed_tasks?.filter((i) => i < (project.pending_tasks?.length ?? 0)).length ?? 0)}{" "}
+            tareas
           </span>
           {project.url && (
             <a
@@ -92,7 +94,9 @@ export default function ProjectCard({ project, overlay = false, onClick, categor
       </div>
       <div className="project-card-footer">
         <span className="project-card-tasks">
-          {(project.pending_tasks?.length ?? 0) - (project.completed_tasks?.length ?? 0)} tareas
+          {(project.pending_tasks?.length ?? 0) -
+            (project.completed_tasks?.filter((i) => i < (project.pending_tasks?.length ?? 0)).length ?? 0)}{" "}
+          tareas
         </span>
         {project.url && (
           <a

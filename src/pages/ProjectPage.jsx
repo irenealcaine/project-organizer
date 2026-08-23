@@ -87,7 +87,7 @@ export default function ProjectPage({ projects, onDeleteProject, onUpdateProject
             rel="noopener noreferrer"
             className="project-link"
           >
-            Repositorio: {project.repo_url}
+            Repositorio
           </a>
           {project.url && (
             <a
@@ -96,7 +96,7 @@ export default function ProjectPage({ projects, onDeleteProject, onUpdateProject
               rel="noopener noreferrer"
               className="project-link"
             >
-              Sitio web: {project.url}
+              Sitio web
             </a>
           )}
         </div>
