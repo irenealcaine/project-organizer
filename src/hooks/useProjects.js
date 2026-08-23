@@ -65,7 +65,7 @@ export function useProjects(user) {
     if (uploadError) return { error: uploadError }
 
     const { data: urlData } = supabase.storage.from("screenshots").getPublicUrl(path)
-    return { url: urlData.publicUrl }
+    return { url: `${urlData.publicUrl}?t=${Date.now()}` }
   }
 
   const removeScreenshot = async (projectId, currentUrl) => {
