@@ -14,7 +14,9 @@ const DEFAULT_TASKS = [
   "Responsive design",
   "SEO básico / consola Google",
   "Accesibilidad básica",
-  "README.md actualizado"
+  "README.md actualizado",
+  "url Github",
+  "Footer con redes"
 ]
 
 const TECH_SUGGESTIONS = [
