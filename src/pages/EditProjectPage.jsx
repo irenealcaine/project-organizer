@@ -104,6 +104,7 @@ export default function EditProjectPage({
   onSaveProject,
   onDeleteProject,
   onUploadScreenshot,
+  onRemoveScreenshot,
   isNew,
 }) {
   const { slug } = useParams()
@@ -154,6 +155,14 @@ export default function EditProjectPage({
     const { url, error } = await onUploadScreenshot(file, existing.id, "web")
     if (!error && url) {
       update("web_screenshot", url)
+    }
+  }
+
+  const handleScreenshotRemove = async () => {
+    if (!existing) return
+    const { error } = await onRemoveScreenshot(existing.id, form.web_screenshot)
+    if (!error) {
+      update("web_screenshot", "")
     }
   }
 
@@ -291,6 +300,7 @@ export default function EditProjectPage({
             label="Captura Web"
             currentUrl={form.web_screenshot}
             onUpload={handleScreenshotUpload}
+            onRemove={handleScreenshotRemove}
           />
         )}
 

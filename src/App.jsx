@@ -17,6 +17,7 @@ export default function App() {
     deleteProject,
     moveProject,
     uploadScreenshot,
+    removeScreenshot,
   } = useProjects(user)
 
   const handleLogin = async (email, password, isSignUp) => {
@@ -73,6 +74,7 @@ export default function App() {
                 onSaveProject={handleSaveProject}
                 onDeleteProject={deleteProject}
                 onUploadScreenshot={uploadScreenshot}
+                onRemoveScreenshot={removeScreenshot}
                 isNew={false}
               />
             }
@@ -85,6 +87,7 @@ export default function App() {
                 onSaveProject={handleSaveProject}
                 onDeleteProject={deleteProject}
                 onUploadScreenshot={uploadScreenshot}
+                onRemoveScreenshot={removeScreenshot}
                 isNew={true}
               />
             }

@@ -68,6 +68,21 @@ export function useProjects(user) {
     return { url: urlData.publicUrl }
   }
 
+  const removeScreenshot = async (projectId, currentUrl) => {
+    if (!currentUrl) return { error: null }
+
+    const { data: files } = await supabase.storage
+      .from("screenshots")
+      .list(`${user.id}/`, { search: `${projectId}_web` })
+
+    if (files?.length) {
+      const paths = files.map((f) => `${user.id}/${f.name}`)
+      await supabase.storage.from("screenshots").remove(paths)
+    }
+
+    return updateProject(projectId, { web_screenshot: "" })
+  }
+
   return {
     projects,
     loading,
@@ -76,6 +91,7 @@ export function useProjects(user) {
     deleteProject,
     moveProject,
     uploadScreenshot,
+    removeScreenshot,
     refetch: fetchProjects,
   }
 }

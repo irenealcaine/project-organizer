@@ -133,12 +133,27 @@
   gap: 8px;
 }
 
+.edit-screenshot-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .edit-screenshot-preview {
   width: 100%;
   max-height: 160px;
   object-fit: cover;
   border-radius: var(--radius-md);
   display: block;
+}
+
+.edit-screenshot-remove {
+  color: var(--danger) !important;
+}
+
+.edit-screenshot-remove:hover {
+  background: rgba(239, 68, 68, 0.12) !important;
+  color: var(--danger) !important;
 }
 
 .edit-actions {

@@ -1,7 +1,8 @@
 import { useRef, useState } from "react"
 import { compress } from "compresso.js"
+import { FiTrash2 } from "react-icons/fi"
 
-export default function ImageUpload({ label, currentUrl, onUpload }) {
+export default function ImageUpload({ label, currentUrl, onUpload, onRemove }) {
   const inputRef = useRef(null)
   const [compressing, setCompressing] = useState(false)
 
@@ -25,31 +26,48 @@ export default function ImageUpload({ label, currentUrl, onUpload }) {
     }
   }
 
+  const handleRemove = async () => {
+    if (!onRemove) return
+    await onRemove()
+  }
+
   return (
     <div className="edit-screenshot-upload">
       {label && <span className="edit-label">{label}</span>}
       {currentUrl && (
         <img src={currentUrl} alt={label} className="edit-screenshot-preview" />
       )}
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*"
-        onChange={handleChange}
-        style={{ display: "none" }}
-      />
-      <button
-        type="button"
-        className="btn btn-ghost btn-sm"
-        onClick={() => inputRef.current?.click()}
-        disabled={compressing}
-      >
-        {compressing
-          ? "Comprimiendo..."
-          : currentUrl
-            ? "Cambiar imagen"
-            : "Subir imagen"}
-      </button>
+      <div className="edit-screenshot-actions">
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleChange}
+          style={{ display: "none" }}
+        />
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm"
+          onClick={() => inputRef.current?.click()}
+          disabled={compressing}
+        >
+          {compressing
+            ? "Comprimiendo..."
+            : currentUrl
+              ? "Cambiar imagen"
+              : "Subir imagen"}
+        </button>
+        {currentUrl && onRemove && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm edit-screenshot-remove"
+            onClick={handleRemove}
+          >
+            <FiTrash2 size={14} />
+            <span>Eliminar</span>
+          </button>
+        )}
+      </div>
     </div>
   )
 }
