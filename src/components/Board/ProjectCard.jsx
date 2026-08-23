@@ -1,5 +1,6 @@
 import { useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
+import { FiExternalLink } from "react-icons/fi"
 import "../../styles/ProjectCard.css"
 
 export default function ProjectCard({ project, overlay = false, onClick, categoryColor = "#818cf8" }) {
@@ -39,36 +40,17 @@ export default function ProjectCard({ project, overlay = false, onClick, categor
     >
       <div className="project-card-mobile">
         <h3 className="project-card-name">{project.name}</h3>
-        <div className="project-card-mobile-meta">
-          {project.technologies?.length > 0 && (
-            <div className="project-card-techs">
-              {project.technologies.slice(0, 2).map((tech) => (
-                <span key={tech} className="project-card-tech">
-                  {tech}
-                </span>
-              ))}
-              {project.technologies.length > 2 && (
-                <span className="project-card-tech">+{project.technologies.length - 2}</span>
-              )}
-            </div>
-          )}
-          <span className="project-card-tasks">
-            {(project.pending_tasks?.length ?? 0) -
-              (project.completed_tasks?.filter((i) => i < (project.pending_tasks?.length ?? 0)).length ?? 0)}{" "}
-            tareas
-          </span>
-          {project.url && (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-card-link"
-              onPointerDown={(e) => e.stopPropagation()}
-            >
-              Ver sitio
-            </a>
-          )}
-        </div>
+        {project.url && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-card-mobile-link"
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <FiExternalLink size={14} />
+          </a>
+        )}
       </div>
       <img
         src={project.web_screenshot || "/placeholder.svg"}
