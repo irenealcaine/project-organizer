@@ -1,5 +1,6 @@
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import { useNavigate } from "react-router-dom"
+import { FiSearch } from "react-icons/fi"
 import {
   DndContext,
   DragOverlay,
@@ -9,7 +10,6 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core"
-import { arrayMove } from "@dnd-kit/sortable"
 import CategoryRow from "./CategoryRow"
 import ProjectCard from "./ProjectCard"
 import Statistics from "./Statistics"
@@ -19,6 +19,7 @@ const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas"]
 
 export default function Board({ projects, onMoveProject, onReorderProject }) {
   const [activeId, setActiveId] = useState(null)
+  const [searchQuery, setSearchQuery] = useState("")
   const navigate = useNavigate()
 
   const sensors = useSensors(
@@ -28,8 +29,18 @@ export default function Board({ projects, onMoveProject, onReorderProject }) {
 
   const activeProject = projects.find((p) => p.id === activeId)
 
+  const filteredProjects = useMemo(() => {
+    if (!searchQuery.trim()) return projects
+    const q = searchQuery.toLowerCase()
+    return projects.filter(
+      (p) =>
+        (p.name && p.name.toLowerCase().includes(q)) ||
+        (p.description && p.description.toLowerCase().includes(q))
+    )
+  }, [projects, searchQuery])
+
   const projectsByCategory = CATEGORIES.reduce((acc, cat) => {
-    acc[cat] = projects
+    acc[cat] = filteredProjects
       .filter((p) => p.category === cat)
       .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
     return acc
@@ -107,6 +118,16 @@ export default function Board({ projects, onMoveProject, onReorderProject }) {
     >
       <div className="board">
         <div className="board-header">
+          <div className="search-container">
+            <FiSearch className="search-icon" />
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Buscar por nombre o descripción..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
           <button className="btn-new-project" onClick={handleNewProject}>
             +
           </button>
