@@ -3,7 +3,7 @@ import { CSS } from "@dnd-kit/utilities"
 import { FiExternalLink } from "react-icons/fi"
 import "../../styles/ProjectCard.css"
 
-export default function ProjectCard({ project, overlay = false, onClick, categoryColor = "#818cf8" }) {
+export default function ProjectCard({ project, overlay = false, onClick, categoryColor = "#a78bfa" }) {
   const {
     attributes,
     listeners,
@@ -16,13 +16,19 @@ export default function ProjectCard({ project, overlay = false, onClick, categor
     data: { type: "project", project },
   })
 
+  const total = project.pending_tasks?.length ?? 0
+  const done = project.completed_tasks?.length ?? 0
+  const left = Math.max(total - done, 0)
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0
+
   const style = {
     transform: CSS.Transform.toString(transform),
-    borderColor: `${categoryColor}`,
+    transition,
+    "--cat": categoryColor,
   }
 
   const overlayStyle = overlay
-    ? { boxShadow: `0 12px 32px ${categoryColor}40`, borderColor: `${categoryColor}60` }
+    ? { boxShadow: `0 12px 32px ${categoryColor}55` }
     : {}
 
   const className = `project-card ${isDragging ? "project-card-dragging" : ""} ${
@@ -39,7 +45,9 @@ export default function ProjectCard({ project, overlay = false, onClick, categor
       onClick={() => !isDragging && onClick?.(project)}
     >
       <div className="project-card-mobile">
+        <span className="project-card-mobile-dot" aria-hidden="true" />
         <h3 className="project-card-name">{project.name}</h3>
+        {total > 0 && <span className="project-card-mobile-tasks">{left}</span>}
         {project.url && (
           <a
             href={project.url}
@@ -47,17 +55,20 @@ export default function ProjectCard({ project, overlay = false, onClick, categor
             rel="noopener noreferrer"
             className="project-card-mobile-link"
             onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => e.stopPropagation()}
           >
             <FiExternalLink size={14} />
           </a>
         )}
       </div>
-      <img
-        src={project.web_screenshot || "/placeholder.svg"}
-        alt={project.name}
-        className="project-card-screenshot"
-        draggable={false}
-      />
+      <div className="project-card-media">
+        <img
+          src={project.web_screenshot || "/placeholder.svg"}
+          alt={project.name}
+          className="project-card-screenshot"
+          draggable={false}
+        />
+      </div>
       <div className="project-card-body">
         <h3 className="project-card-name">{project.name}</h3>
         <p className="project-card-desc">{project.description}</p>
@@ -76,10 +87,13 @@ export default function ProjectCard({ project, overlay = false, onClick, categor
       </div>
       <div className="project-card-footer">
         <span className="project-card-tasks">
-          {(project.pending_tasks?.length ?? 0) -
-            (project.completed_tasks?.filter((i) => i < (project.pending_tasks?.length ?? 0)).length ?? 0)}{" "}
-          tareas
+          {total > 0 ? `${left} tareas · ${pct}%` : "Sin tareas"}
         </span>
+        {total > 0 && (
+          <span className="project-card-progress" aria-hidden="true">
+            <span className="project-card-progress-fill" style={{ width: `${pct}%` }} />
+          </span>
+        )}
         {project.url && (
           <a
             href={project.url}
@@ -87,6 +101,7 @@ export default function ProjectCard({ project, overlay = false, onClick, categor
             rel="noopener noreferrer"
             className="project-card-link"
             onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => e.stopPropagation()}
           >
             Ver sitio
           </a>

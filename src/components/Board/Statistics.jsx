@@ -2,11 +2,11 @@ import { CATEGORY_LABELS } from "./CategoryRow"
 import "../../styles/Statistics.css"
 
 const CATEGORY_COLORS = {
-  portfolio: "#818cf8",
+  portfolio: "#a78bfa",
   published: "#34d399",
   ai: "#e879f9",
   in_progress: "#fbbf24",
-  ideas: "#60a5fa",
+  ideas: "#38bdf8",
 }
 
 const CATEGORIES = ["portfolio", "published", "ai", "in_progress", "ideas"]
