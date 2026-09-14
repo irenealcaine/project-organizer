@@ -65,6 +65,10 @@ CREATE POLICY "Anyone can view screenshots"
   ON storage.objects FOR SELECT
   USING (bucket_id = 'screenshots');
 
+CREATE POLICY "Users can update their own screenshots"
+  ON storage.objects FOR UPDATE
+  USING (bucket_id = 'screenshots' AND auth.uid() = owner);
+
 CREATE POLICY "Users can delete their own screenshots"
   ON storage.objects FOR DELETE
   USING (bucket_id = 'screenshots' AND auth.uid() = owner);

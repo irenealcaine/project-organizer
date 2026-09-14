@@ -54,13 +54,21 @@ export function useProjects(user) {
     return updateProject(projectId, { category: newCategory })
   }
 
+  const extractStoragePath = (publicUrl) => {
+    const marker = "/object/public/screenshots/"
+    const idx = publicUrl?.indexOf(marker)
+    if (!publicUrl || idx === -1) return null
+    return publicUrl.slice(idx + marker.length).split("?")[0]
+  }
+
   const uploadScreenshot = async (file, projectId, type) => {
     const ext = file.name.split(".").pop()
-    const path = `${user.id}/${projectId}_${type}.${ext}`
+    const unique = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
+    const path = `${user.id}/${projectId}_${type}_${unique}.${ext}`
 
     const { error: uploadError } = await supabase.storage
       .from("screenshots")
-      .upload(path, file, { upsert: true })
+      .upload(path, file)
 
     if (uploadError) return { error: uploadError }
 
@@ -71,13 +79,23 @@ export function useProjects(user) {
   const removeScreenshot = async (projectId, currentUrl) => {
     if (!currentUrl) return { error: null }
 
+    const paths = new Set()
+
+    const exact = extractStoragePath(currentUrl)
+    if (exact) paths.add(exact)
+
     const { data: files } = await supabase.storage
       .from("screenshots")
-      .list(`${user.id}/`, { search: `${projectId}_web` })
-
+      .list(user.id, { search: `${projectId}_web` })
     if (files?.length) {
-      const paths = files.map((f) => `${user.id}/${f.name}`)
-      await supabase.storage.from("screenshots").remove(paths)
+      for (const f of files) paths.add(`${user.id}/${f.name}`)
+    }
+
+    if (paths.size) {
+      const { error: removeError } = await supabase.storage
+        .from("screenshots")
+        .remove([...paths])
+      if (removeError) return { error: removeError }
     }
 
     return updateProject(projectId, { web_screenshot: "" })
