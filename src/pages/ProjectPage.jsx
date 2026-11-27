@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useParams, useNavigate, Link } from "react-router-dom"
 import { FiArrowLeft, FiEdit2, FiTrash2 } from "react-icons/fi"
 import { CATEGORY_LABELS, CATEGORY_COLORS } from "../components/Board/CategoryRow"
+import TaskList from "../components/Board/TaskList"
 import CopyButton from "../components/UI/CopyButton"
 import "../styles/ProjectPage.css"
 
@@ -30,11 +31,11 @@ export default function ProjectPage({ projects, onDeleteProject, onUpdateProject
 
   const completedTasks = project.completed_tasks ?? []
 
-  const toggleTask = async (taskIndex) => {
-    const newCompleted = completedTasks.includes(taskIndex)
-      ? completedTasks.filter((i) => i !== taskIndex)
-      : [...completedTasks, taskIndex]
-    await onUpdateProject(project.id, { completed_tasks: newCompleted })
+  const handleTasksChange = async (tasks, completed) => {
+    await onUpdateProject(project.id, {
+      pending_tasks: tasks,
+      completed_tasks: completed,
+    })
   }
 
   const categoryColor = CATEGORY_COLORS[project.category]
@@ -120,26 +121,14 @@ export default function ProjectPage({ projects, onDeleteProject, onUpdateProject
         <p className="project-description">{project.description}</p>
       </div>
 
-      {project.pending_tasks?.length > 0 && (
-        <div className="project-section">
-          <h2 className="project-section-title">Tareas Pendientes</h2>
-          <ul className="project-tasks">
-            {project.pending_tasks.map((task, i) => {
-              const isCompleted = completedTasks.includes(i)
-              return (
-                <li
-                  key={i}
-                  className={`project-task ${isCompleted ? "project-task-done" : ""}`}
-                  onClick={() => toggleTask(i)}
-                >
-                  <span className={`project-task-check ${isCompleted ? "checked" : ""}`} />
-                  {task}
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      )}
+      <div className="project-section">
+        <h2 className="project-section-title">Tareas Pendientes</h2>
+        <TaskList
+          tasks={project.pending_tasks ?? []}
+          completed={completedTasks}
+          onChange={handleTasksChange}
+        />
+      </div>
 
       {project.env_example && (
         <div className="project-section">
